@@ -7,18 +7,19 @@ export function errorHandler(
   res: Response,
   next: NextFunction
 ) {
+  // ✅ Our own controlled errors
   if (err instanceof AppError) {
     return res.status(err.statusCode).json({
       success: false,
-      message: err.message
+      message: err.message,
     });
   }
 
-  // Unknown / programmer error
-  console.error(err);
+  // ✅ All other errors — log and return err.name as message
+  console.error('UNHANDLED ERROR:', err);
 
   return res.status(500).json({
     success: false,
-    message: 'Internal Server Error'
+    message: err.message || 'Internal Server Error',
   });
 }
